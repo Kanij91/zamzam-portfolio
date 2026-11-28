@@ -2,10 +2,10 @@
 
 **Project:** Zamzam Mohammed — ICT Professional Portfolio
 **Document ID:** `docs/01-project-plan.md`
-**Version:** 1.0 (Draft for approval)
+**Version:** 1.0.1 (Approved; Phase 3 filename reference synced)
 **Date:** 2026-11-28
 **SDLC Phase:** 1 of 7 — Planning
-**Status:** Awaiting stakeholder approval before Phase 2 (Requirements Analysis)
+**Status:** ✅ Approved by stakeholder on 2026-11-28
 
 ---
 
@@ -298,7 +298,7 @@ Public note displayed: *"Direct contact details available upon request or via th
 ```mermaid
 flowchart LR
     P1["1. Planning"] --> P2["2. Requirements Analysis"]
-    P2 --> P3["3. System Design"]
+    P2 --> P3["3. System & UI Design"]
     P3 --> P4["4. Implementation"]
     P4 --> P5["5. Testing & QA"]
     P5 --> P6["6. Deployment"]
@@ -309,7 +309,7 @@ flowchart LR
 |---|---|---|---|---|
 | **1** | **Planning** *(current)* | Scope, stack, feasibility, risks, success criteria, environment checks, repo hygiene. | `docs/01-project-plan.md`, `.gitignore`, verified CV asset, environment report. | Stakeholder approval. |
 | **2** | **Requirements Analysis** | Functional & non-functional requirements, user stories, use cases, acceptance criteria, data/privacy requirements. | `docs/02-srs.md` (Software Requirements Specification). | SRS approved. |
-| **3** | **System Design** | Architecture, ERD/data model, route map, UI wireframes & design system (colours, typography, `ZM` monogram), security design, Docker/Render topology. | `docs/03-system-design.md` (+ diagrams). | Design approved. |
+| **3** | **System & UI Design** | Architecture, ERD/data model, route map, UI wireframes & design system (colours, typography, `ZM` monogram), security design, Docker/Render topology. | `docs/03-design.md` (+ diagrams). | Design approved. |
 | **4** | **Implementation** | Scaffold Laravel 13, install Filament 5 / Livewire 4, migrations, models, idempotent seeders, public Blade/Tailwind UI, contact form, admin resources, `/healthz`, security headers, Dockerfile, `render.yaml`. | Working source code in Git; `docs/04-implementation-notes.md`. | Builds locally & in Docker; Pint clean. |
 | **5** | **Testing & QA** | PHPUnit unit/feature tests, manual cross-device testing, accessibility & Lighthouse audits, security header checks, privacy assertions. | `docs/05-test-report.md`; passing test suite. | All SC-01 … SC-13 met. |
 | **6** | **Deployment** | Push to GitHub, configure Render service & env vars, deploy, verify healthcheck, HTTPS, headers. | Live URL; `docs/06-deployment-guide.md`. | SC-14 met; production smoke test passes. |
@@ -357,7 +357,7 @@ flowchart LR
 | 3 | `.gitignore` configured for OS, editor, Laravel, PHP, Vite, and SQLite artefacts. | ✅ Done |
 | 4 | Project Plan (this document) completed. | ✅ Done |
 | 5 | Environment feasibility checks performed and recorded (§6.3). | ✅ Done |
-| 6 | Stakeholder approval to proceed to **Phase 2: Requirements Analysis** (`docs/02-srs.md`). | ⏳ Pending |
+| 6 | Stakeholder approval to proceed to **Phase 2: Requirements Analysis** (`docs/02-srs.md`). | ✅ Approved 2026-11-28 |
 
 ---
 
