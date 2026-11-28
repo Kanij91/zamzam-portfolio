@@ -1,58 +1,70 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Zamzam Mohammed — ICT Professional Portfolio
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Production web portfolio and content management system for **Zamzam Mohammed**, an ICT support professional based in Mombasa, Kenya.
 
-## About Laravel
+## Surfaces & Routes
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Surface | Route | Purpose |
+|---|---|---|
+| **Public Portfolio** | `GET /` | Mobile-first single-page portfolio with light/dark theme toggle, `ZM` monogram fallback, conditional Projects grid, privacy-safe Referees, and Livewire contact form. |
+| **CV Download** | `GET /cv/download` (`GET /cv` → `301`) | Streams the admin-uploaded CV PDF from private storage or falls back seamlessly to `assets/Zamzam_Mohammed_CV.pdf`. |
+| **Contact Fallback** | `POST /contact` | Progressive-enhancement contact handler sharing validation, honeypot, and rate limiting with Livewire. |
+| **Admin CMS** | `/admin` | Authenticated FilamentPHP 5 panel (`ManageProfile`, `Skills`, `Experience`, `Education`, `Projects`, `Referees`, `ContactMessages` inbox). |
+| **Healthcheck** | `GET /healthz` | Stateless JSON liveness/readiness endpoint verifying SQLite connectivity (`200 OK` / `503`). |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Backend:** PHP 8.3 (Docker runtime; Composer `platform.php: 8.3.0`), Laravel 13, FilamentPHP 5, Livewire 4
+- **Frontend:** Blade, Tailwind CSS v4, Vite, self-hosted Inter Variable font
+- **Database & Storage:** SQLite 3 with idempotent conditional seeding (`DatabaseSeeder`)
+- **Code Quality & Testing:** PHPUnit (`RefreshDatabase`, SQLite `:memory:`), Laravel Pint (PSR-12 + `declare(strict_types=1)`)
+- **Deployment:** Multi-stage Docker (Node 20 asset build + PHP 8.3-FPM + Nginx + Supervisor) on Render.com (`render.yaml`)
 
-## Learning Laravel
+## Security & Privacy Controls
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **OWASP Security Headers:** `SecurityHeaders` middleware applies `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP/CORP, HSTS (production HTTPS), and a two-profile `Content-Security-Policy` (nonce-based on public routes; Filament-compatible policy on `/admin`).
+- **Contact Anti-Spam & KDPA Compliance:** Off-screen honeypot + IP rate limit (`3` attempts per `10` minutes, counting valid and honeypot submissions while excluding validation errors), zero visitor IP or user-agent columns stored, and 12-month `MassPrunable` auto-deletion.
+- **Referee Privacy:** `referees` has no phone-number column in v1.0, `private_email` is admin-only (`$hidden`), and public queries explicitly `select(['id', 'name', 'position'])`.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Local Development Setup
 
 ```bash
-composer require laravel/boost --dev
+composer install
+npm install && npm run build
 
-php artisan boost:install
+cp .env.example .env
+php artisan key:generate
+# Optional for local /admin testing: set ADMIN_PASSWORD in .env
+
+touch database/database.sqlite
+php artisan migrate --seed
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Verification Commands
 
-## Contributing
+```bash
+php vendor/bin/pint --test
+php artisan test
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Render.com Blueprint Deployment
 
-## Code of Conduct
+This repository includes [`Dockerfile`](Dockerfile) and [`render.yaml`](render.yaml) for one-click Blueprint deployment on Render.com (`runtime: docker`, `plan: free`, `healthCheckPath: /healthz`).
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Set the three secret/environment values marked `sync: false` in the Render dashboard before deploying:
 
-## Security Vulnerabilities
+| Variable | Notes |
+|---|---|
+| `APP_KEY` | Generate locally with `php artisan key:generate --show` (`base64:...` format). |
+| `APP_URL` | Your Render service URL (e.g. `https://zamzam-portfolio.onrender.com`). |
+| `ADMIN_PASSWORD` | Strong password (≥ 12 chars, mixed case, numbers, symbols) for the seeded admin user. |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+> **Free-tier persistence note:** Render's free tier uses an ephemeral filesystem. On every container restart, `docker/entrypoint.sh` automatically runs migrations and idempotent seeders (`AdminUserSeeder` + `PortfolioContentSeeder`) so the canonical CV portfolio and bundled PDF download are always available.
 
-## License
+## SDLC Documentation
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- [`docs/01-project-plan.md`](docs/01-project-plan.md) — Phase 1: Project Plan & Scope
+- [`docs/02-srs.md`](docs/02-srs.md) — Phase 2: Software Requirements Specification (`FR-01`–`FR-29`, `NFR-01`–`NFR-22`)
+- [`docs/03-design.md`](docs/03-design.md) — Phase 3: System & UI Design Specification
+- [`docs/04-test-report.md`](docs/04-test-report.md) — Phase 5: Testing & Quality Assurance Report
