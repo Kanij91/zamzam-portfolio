@@ -5,7 +5,102 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../fonts/inter-latin-var.woff2') format('woff2');
+}
+
+:root {
+    --token-bg: #FFFFFF;
+    --token-surface: #F8FAFC;
+    --token-surface-raised: #FFFFFF;
+    --token-border: #E2E8F0;
+    --token-text: #0F172A;
+    --token-text-muted: #475569;
+    --token-primary: #0F766E;
+    --token-primary-hover: #115E59;
+    --token-on-primary: #FFFFFF;
+    --token-primary-subtle: #F0FDFA;
+    --token-focus: #0D9488;
+    --token-success: #15803D;
+    --token-danger: #B91C1C;
+    --token-monogram-from: #0F766E;
+    --token-monogram-to: #1E293B;
+    --token-monogram-text: #FFFFFF;
+}
+
+.dark {
+    --token-bg: #020617;
+    --token-surface: #0F172A;
+    --token-surface-raised: #1E293B;
+    --token-border: #334155;
+    --token-text: #F8FAFC;
+    --token-text-muted: #94A3B8;
+    --token-primary: #2DD4BF;
+    --token-primary-hover: #5EEAD4;
+    --token-on-primary: #020617;
+    --token-primary-subtle: #134E4A;
+    --token-focus: #5EEAD4;
+    --token-success: #4ADE80;
+    --token-danger: #F87171;
+    --token-monogram-from: #2DD4BF;
+    --token-monogram-to: #0F766E;
+    --token-monogram-text: #020617;
+}
+
+@theme inline {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: ui-monospace, 'Cascadia Code', Menlo, Monaco, Consolas, monospace;
+
+    --color-bg: var(--token-bg);
+    --color-surface: var(--token-surface);
+    --color-surface-raised: var(--token-surface-raised);
+    --color-border: var(--token-border);
+    --color-text: var(--token-text);
+    --color-text-muted: var(--token-text-muted);
+    --color-primary: var(--token-primary);
+    --color-primary-hover: var(--token-primary-hover);
+    --color-on-primary: var(--token-on-primary);
+    --color-primary-subtle: var(--token-primary-subtle);
+    --color-focus: var(--token-focus);
+    --color-success: var(--token-success);
+    --color-danger: var(--token-danger);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+
+    body {
+        background-color: var(--token-bg);
+        color: var(--token-text);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    section[id] {
+        scroll-margin-top: 5rem;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--token-focus);
+        outline-offset: 3px;
+    }
+}
+
+.zm-monogram {
+    background-image: linear-gradient(135deg, var(--token-monogram-from), var(--token-monogram-to));
+    color: var(--token-monogram-text);
 }
