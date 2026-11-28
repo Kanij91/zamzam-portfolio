@@ -24,7 +24,10 @@ composer.phar
 # ---------------------------------------------------------------------
 /node_modules
 /public/build
+/public/css/filament
+/public/fonts/filament
 /public/hot
+/public/js/filament
 /public/storage
 npm-debug.log*
 yarn-debug.log*
@@ -65,6 +68,7 @@ Homestead.yaml
 # ---------------------------------------------------------------------
 # Editors & IDEs
 # ---------------------------------------------------------------------
+.phpactor.json
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
